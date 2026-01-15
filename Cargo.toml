@@ -1,0 +1,10 @@
+[package]
+name = "cubed"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+bevy = "0.17"
+bevy_voxel_world = "0.14"
+noise = "0.9"
+bevy_fps_controller = "17.1"
