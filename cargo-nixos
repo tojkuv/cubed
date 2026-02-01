@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# cargo-nixos: Cargo wrapper for NixOS with proper Vulkan/graphics environment
+# Usage: ./cargo-nixos run  (instead of: cargo run)
+
+# Set up NixOS Vulkan/Graphics environment (same as run.sh)
+export LD_LIBRARY_PATH="/run/current-system/sw/lib:$LD_LIBRARY_PATH"
+export LD_LIBRARY_PATH="/nix/store/gk2bq37sikyiz2r6j377f0lyrihawhjs-github-desktop-3.4.13/opt:$LD_LIBRARY_PATH"
+export VK_ICD_FILENAMES="/run/opengl-driver/share/vulkan/icd.d/nvidia_icd.x86_64.json"
+export EGL_PLATFORM=wayland
+export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
+export DISPLAY="${DISPLAY:-:0}"
+export XDG_SESSION_TYPE=wayland
+
+# Run cargo with the provided arguments
+exec cargo "$@"

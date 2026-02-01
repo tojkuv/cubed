@@ -3,8 +3,43 @@ name = "cubed"
 version = "0.1.0"
 edition = "2021"
 
+[features]
+default = ["bevy/default"]
+dynamic_linking = ["bevy/dynamic_linking"]
+
 [dependencies]
-bevy = "0.17"
-bevy_voxel_world = "0.14"
-noise = "0.9"
-bevy_fps_controller = "17.1"
+bevy = { version = "0.17", default-features = true }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+chrono = "0.4"
+thiserror = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+leafwing-input-manager = "0.19"
+noiz = "0.3"
+avian3d = "0.4"
+rand = "0.8"
+
+[profile.dev]
+opt-level = 0
+debug = true
+lto = false
+codegen-units = 16
+overflow-checks = false
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 4
+panic = "abort"
+
+[profile.bench]
+inherits = "release"
+opt-level = 3
+debug = true
+
+[profile.test]
+inherits = "dev"
+debug-assertions = true

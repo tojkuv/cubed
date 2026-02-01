@@ -1,0 +1,6 @@
+.ref/
+*.dat
+*.log
+/target
+/.direnv
+/vendor
